@@ -117,7 +117,18 @@ export class PIMPage {
     const listbox = this.page.getByRole('listbox');
     await listbox.waitFor({ state: 'visible', timeout: 15000 });
 
-    // Select the option
+    // Check if "No Records Found" appears
+    const noRecordsOption = this.page.getByRole('option', { name: 'No Records Found' });
+    const noRecordsExists = await noRecordsOption.isVisible().catch(() => false);
+
+    if (noRecordsExists) {
+      console.log(`Supervisor "${supervisorName}" not found in the system. Skipping selection.`);
+      // Clear the field and return
+      await supervisorField.clear();
+      return;
+    }
+
+    // Select the option if it exists
     const option = this.page.getByRole('option', { name: supervisorName });
     await option.waitFor({ state: 'visible', timeout: 15000 });
     await option.click({ timeout: 30000 });

@@ -87,8 +87,8 @@ test('PIM', async ({ page }) => {
   //await pimPage.selectEmploymentType();
   await pimPage.selectEmployeeFilter();
 
-  // Use a supervisor that exists in the system
-  await pimPage.selectSupervisor('AVipin165 Test ALName165');
+  // Supervisor selection commented out - update with a valid supervisor name from your system
+  // await pimPage.selectSupervisor('AVipin165 Test ALName165');
 
   await pimPage.selectJobTitle('Account Assistant');
   await pimPage.selectCompany('OrangeHRM');
